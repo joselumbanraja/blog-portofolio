@@ -1,24 +1,27 @@
-// Loading Screen
+// ============================================================
+//  SCRIPT.JS — FULL VERSION
+//  Jose Rafael Lumbanraja | Portfolio
+//  Updated for redesigned projects section
+// ============================================================
+
+
+// ===== LOADING SCREEN =====
 window.addEventListener('load', () => {
   const loader = document.querySelector('.loader');
-  setTimeout(() => {
-    loader.classList.add('hidden');
-  }, 2000);
+  setTimeout(() => loader.classList.add('hidden'), 2000);
 });
 
-// Navbar Mobile Toggle — animated hamburger/close
+
+// ===== NAVBAR MOBILE TOGGLE =====
 const menuToggle = document.querySelector('.menu-toggle');
 const navLinks   = document.querySelector('.nav-links');
 
 menuToggle.addEventListener('click', () => {
   const isActive = navLinks.classList.toggle('active');
   document.body.classList.toggle('no-scroll', isActive);
-
-  // Sync .active ke tombol agar animasi ikon berjalan
   menuToggle.classList.toggle('active', isActive);
 });
 
-// Close mobile menu on link click
 navLinks.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => {
     navLinks.classList.remove('active');
@@ -27,7 +30,6 @@ navLinks.querySelectorAll('a').forEach(link => {
   });
 });
 
-// Tutup menu kalau klik di luar area nav
 document.addEventListener('click', (e) => {
   if (
     navLinks.classList.contains('active') &&
@@ -40,73 +42,63 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Navbar background on scroll
+
+// ===== NAVBAR BACKGROUND ON SCROLL =====
 window.addEventListener('scroll', () => {
   const navbar = document.querySelector('.navbar');
-  if (window.scrollY > 50) {
-    navbar.style.background = 'rgba(10, 15, 30, 0.97)';
-  } else {
-    navbar.style.background = 'rgba(10, 15, 30, 0.9)';
-  }
+  navbar.style.background = window.scrollY > 50
+    ? 'rgba(8, 12, 22, 0.98)'
+    : 'rgba(8, 12, 22, 0.85)';
 });
 
-// Smooth scroll active link highlight
+
+// ===== ACTIVE NAV LINK ON SCROLL =====
 const sections    = document.querySelectorAll('section[id]');
 const navLinksAll = document.querySelectorAll('.nav-links a');
 
 window.addEventListener('scroll', () => {
   let current = '';
   sections.forEach(section => {
-    const sectionTop = section.offsetTop;
-    if (scrollY >= (sectionTop - 200)) {
+    if (scrollY >= section.offsetTop - 200) {
       current = section.getAttribute('id');
     }
   });
 
   navLinksAll.forEach(link => {
     link.classList.remove('active');
-    if (link.getAttribute('href') === `#${current}`) {
-      link.classList.add('active');
-    }
+    if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
   });
 });
 
-// Scroll reveal animations
-const observerOptions = {
-  threshold: 0.1,
-  rootMargin: '0px 0px -50px 0px'
-};
 
+// ===== SCROLL REVEAL =====
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible', 'fade-in-up');
     }
   });
-}, observerOptions);
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 
-sections.forEach(section => observer.observe(section));
+sections.forEach(s => observer.observe(s));
 
-// Profile 3D tilt (desktop only)
+
+// ===== PROFILE 3D TILT =====
 const profileImg = document.querySelector('.profile-3d img');
 if (profileImg) {
   profileImg.addEventListener('mousemove', (e) => {
-    const rect = profileImg.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = (y - centerY) / 10;
-    const rotateY = (centerX - x) / 10;
+    const rect    = profileImg.getBoundingClientRect();
+    const rotateX = ((e.clientY - rect.top)  - rect.height / 2) / 10;
+    const rotateY = (rect.width / 2 - (e.clientX - rect.left)) / 10;
     profileImg.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
   });
-
   profileImg.addEventListener('mouseleave', () => {
     profileImg.style.transform = 'rotateX(0) rotateY(0) scale(1)';
   });
 }
 
-// Career tabs
+
+// ===== CAREER TABS =====
 document.addEventListener('DOMContentLoaded', () => {
   const tabButtons  = document.querySelectorAll('.tab-btn');
   const tabContents = document.querySelectorAll('.career-content');
@@ -114,23 +106,71 @@ document.addEventListener('DOMContentLoaded', () => {
   tabButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.tab;
-      tabButtons.forEach(b => b.classList.remove('active'));
+      tabButtons.forEach(b  => b.classList.remove('active'));
       tabContents.forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
-      document.getElementById(target).classList.add('active');
+      const el = document.getElementById(target);
+      if (el) el.classList.add('active');
     });
   });
 });
 
-// ===== ADVANCED GALLERY SYSTEM =====
+// ===== CAREER COLLAPSIBLE (mobile only) =====
+(function () {
+  const items = document.querySelectorAll('.experience-item');
+  if (!items.length) return;
+
+  items.forEach(item => {
+    item.addEventListener('click', () => {
+      if (window.innerWidth > 768) return; // desktop: tidak aktif
+      item.classList.toggle('expanded');
+    });
+  });
+})();
+
+// ===== PROJECT FILTER =====
+(function () {
+  const filters = document.querySelectorAll('.ps-filter');
+  const cards   = document.querySelectorAll('.project-card');
+  if (!filters.length) return;
+
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filters.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cat = btn.dataset.filter;
+
+      cards.forEach(card => {
+        const cats = card.dataset.cat || 'all';
+        const show = cat === 'all' || cats.split(' ').includes(cat);
+
+        if (show) {
+          card.style.display = card.classList.contains('ps-featured') ? 'grid' : 'flex';
+          requestAnimationFrame(() => {
+            card.style.opacity   = '1';
+            card.style.transform = '';
+          });
+        } else {
+          card.style.opacity   = '0';
+          card.style.transform = 'scale(0.95) translateY(10px)';
+          setTimeout(() => { card.style.display = 'none'; }, 280);
+        }
+      });
+    });
+  });
+})();
+
+
+// ===== GALLERY DATA =====
 const galleryData = {
   fermentation: {
     images: [
-      "img//IoT-Project/1.jpg",
-      "img//IoT-Project/2.jpeg",
-      "img//IoT-Project/3.jpeg",
-      "img//IoT-Project/4.jpeg",
-      "img//IoT-Project/5.jpeg"
+      "img/IoT-Project/1.jpg",
+      "img/IoT-Project/2.jpeg",
+      "img/IoT-Project/3.jpeg",
+      "img/IoT-Project/4.jpeg",
+      "img/IoT-Project/5.jpeg"
     ],
     title: "Coffee Fermentation Monitoring System",
     github: "https://github.com/joselumbanraja/fermentation-controller"
@@ -176,142 +216,166 @@ const galleryData = {
     ],
     title: "Dockerised Static Web Application",
     github: "https://github.com/joselumbanraja/Dockerised-Static-WebApplication"
+  },
+  etl: {
+    images: [
+      "img/etl/back.jpeg"
+    ],
+    title: "ETL Pipeline",
+    github: "https://github.com/joselumbanraja/ETL-Pipeline/tree/main"
   }
 };
 
 let currentGalleryKey = '';
-let currentIndex = 0;
+let currentIndex      = 0;
 
-function openGallery(galleryKey) {
-  currentGalleryKey = galleryKey;
-  currentIndex = 0;
-  const gallery = galleryData[galleryKey];
+
+// ===== OPEN GALLERY =====
+function openGallery(key) {
+  const gallery = galleryData[key];
   if (!gallery) return;
 
-  document.getElementById('modalTitle').textContent     = gallery.title;
-  document.getElementById('githubLink').href            = gallery.github;
-  document.getElementById('galleryImage').src           = gallery.images[0];
-  document.getElementById('imageCounter').textContent   = `1 / ${gallery.images.length}`;
+  currentGalleryKey = key;
+  currentIndex      = 0;
 
-  const thumbnailsContainer = document.getElementById('modalThumbnails');
-  thumbnailsContainer.innerHTML = '';
-  gallery.images.forEach((imgSrc, index) => {
-    const thumbnail = document.createElement('img');
-    thumbnail.src           = imgSrc;
-    thumbnail.className     = 'thumbnail';
-    thumbnail.dataset.index = index;
-    if (index === 0) thumbnail.classList.add('active');
-    thumbnail.addEventListener('click', () => goToImage(index));
-    thumbnailsContainer.appendChild(thumbnail);
+  document.getElementById('modalTitle').textContent   = gallery.title;
+  document.getElementById('githubLink').href          = gallery.github;
+  document.getElementById('galleryImage').src         = gallery.images[0];
+  document.getElementById('imageCounter').textContent = `1 / ${gallery.images.length}`;
+
+  const wrap = document.getElementById('modalThumbnails');
+  wrap.innerHTML = '';
+  gallery.images.forEach((src, i) => {
+    const img         = document.createElement('img');
+    img.src           = src;
+    img.className     = 'thumbnail' + (i === 0 ? ' active' : '');
+    img.dataset.index = i;
+    img.addEventListener('click', () => goToImage(i));
+    wrap.appendChild(img);
   });
 
   document.getElementById('galleryModal').style.display = 'block';
   document.body.style.overflow = 'hidden';
 }
 
+
+// ===== CLOSE GALLERY =====
 function closeGallery() {
   document.getElementById('galleryModal').style.display = 'none';
-  document.body.style.overflow = 'auto';
+  document.body.style.overflow = '';
 }
 
+
+// ===== NAVIGATE GALLERY =====
 function goToImage(index) {
   const gallery = galleryData[currentGalleryKey];
-  if (index < 0 || index >= gallery.images.length) return;
+  if (!gallery) return;
+
+  if (index < 0) index = gallery.images.length - 1;
+  if (index >= gallery.images.length) index = 0;
 
   currentIndex = index;
-  document.getElementById('galleryImage').src         = gallery.images[index];
-  document.getElementById('imageCounter').textContent = `${index + 1} / ${gallery.images.length}`;
 
-  document.querySelectorAll('.thumbnail').forEach((thumb, i) => {
-    thumb.classList.toggle('active', i === index);
-  });
+  const img = document.getElementById('galleryImage');
+  img.style.opacity   = '0';
+  img.style.transform = 'scale(0.97)';
+
+  setTimeout(() => {
+    img.src             = gallery.images[index];
+    img.style.opacity   = '1';
+    img.style.transform = 'scale(1)';
+  }, 160);
+
+  document.getElementById('imageCounter').textContent = `${index + 1} / ${gallery.images.length}`;
+  document.querySelectorAll('.thumbnail').forEach((t, i) => t.classList.toggle('active', i === index));
 }
 
+// Init gallery image transition
+window.addEventListener('DOMContentLoaded', () => {
+  const gi = document.getElementById('galleryImage');
+  if (gi) gi.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+});
+
+// Nav buttons
 document.getElementById('prevBtn').addEventListener('click', () => goToImage(currentIndex - 1));
 document.getElementById('nextBtn').addEventListener('click', () => goToImage(currentIndex + 1));
 
-// Keyboard navigation
+// Keyboard
 document.addEventListener('keydown', (e) => {
-  if (document.getElementById('galleryModal').style.display === 'block') {
-    if (e.key === 'ArrowLeft')  goToImage(currentIndex - 1);
-    if (e.key === 'ArrowRight') goToImage(currentIndex + 1);
-    if (e.key === 'Escape')     closeGallery();
-  }
+  if (document.getElementById('galleryModal').style.display !== 'block') return;
+  if (e.key === 'ArrowLeft')  goToImage(currentIndex - 1);
+  if (e.key === 'ArrowRight') goToImage(currentIndex + 1);
+  if (e.key === 'Escape')     closeGallery();
 });
 
-// Touch swipe support
-let startX = 0;
+// Swipe support
+let touchStartX = 0;
 const modalMain = document.querySelector('.modal-main');
-modalMain.addEventListener('touchstart', (e) => { startX = e.changedTouches[0].screenX; });
-modalMain.addEventListener('touchend',   (e) => {
-  const diff = startX - e.changedTouches[0].screenX;
-  if (Math.abs(diff) > 50) {
-    diff > 0 ? goToImage(currentIndex + 1) : goToImage(currentIndex - 1);
-  }
-});
+if (modalMain) {
+  modalMain.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  modalMain.addEventListener('touchend',   e => {
+    const diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 50) diff > 0 ? goToImage(currentIndex + 1) : goToImage(currentIndex - 1);
+  });
+}
 
-// Modal close triggers
+// Close triggers
 document.getElementById('modalClose').addEventListener('click', closeGallery);
 document.getElementById('modalOverlay').addEventListener('click', closeGallery);
 
-// Project preview / overlay click → open gallery
-document.querySelectorAll('.btn-preview, .project-overlay').forEach(btn => {
-  btn.addEventListener('click', (e) => {
+// Open via overlay / btn-preview
+document.querySelectorAll('.btn-preview, .project-overlay').forEach(el => {
+  el.addEventListener('click', e => {
     e.preventDefault();
-    const galleryKey = e.currentTarget.closest('.project-card').dataset.gallery ||
-                       e.currentTarget.dataset.gallery;
-    if (galleryKey) openGallery(galleryKey);
+    e.stopPropagation();
+    const card = e.currentTarget.closest('.project-card');
+    const key  = (card && card.dataset.gallery) || e.currentTarget.dataset.gallery;
+    if (key) openGallery(key);
   });
 });
 
-// Project card cover image click → open gallery
+// Open via cover image click
 document.querySelectorAll('.project-img').forEach(img => {
-  img.addEventListener('click', (e) => {
-    const galleryKey = e.currentTarget.closest('.project-card').dataset.gallery;
-    if (galleryKey) openGallery(galleryKey);
+  img.style.cursor = 'pointer';
+  img.addEventListener('click', e => {
+    const key = e.currentTarget.closest('.project-card').dataset.gallery;
+    if (key) openGallery(key);
   });
 });
 
-// Auto-rotate phone screen on hover (mobile project card)
-document.querySelectorAll('.mobile-preview').forEach(card => {
-  let rotateInterval = null;
-  const screens = card.querySelectorAll('.screen-img');
-  let currentScreen = 0;
 
-  card.addEventListener('mouseenter', () => {
-    rotateInterval = setInterval(() => {
-      currentScreen = (currentScreen + 1) % screens.length;
-      screens.forEach((s, i) => {
-        s.style.opacity = i === currentScreen ? '1' : '0.3';
-      });
-    }, 2000);
+// ===== TAG COPY + RIPPLE =====
+(function () {
+  if (!document.getElementById('tagRippleStyle')) {
+    const s = document.createElement('style');
+    s.id    = 'tagRippleStyle';
+    s.textContent = '@keyframes tagRipple{to{transform:translate(-50%,-50%) scale(6);opacity:0;}}';
+    document.head.appendChild(s);
+  }
+
+  document.querySelectorAll('.tag').forEach(tag => {
+    tag.addEventListener('click', function (e) {
+      navigator.clipboard.writeText(this.textContent.trim()).catch(() => {});
+      this.style.transform = 'scale(0.92)';
+      setTimeout(() => { this.style.transform = ''; }, 150);
+
+      const r = document.createElement('span');
+      r.style.cssText = `
+        position:absolute;left:${e.offsetX}px;top:${e.offsetY}px;
+        width:8px;height:8px;background:rgba(255,255,255,0.35);
+        border-radius:50%;transform:translate(-50%,-50%) scale(0);
+        animation:tagRipple .5s ease forwards;pointer-events:none;
+      `;
+      this.style.position = 'relative';
+      this.style.overflow = 'hidden';
+      this.appendChild(r);
+      setTimeout(() => r.remove(), 500);
+    });
   });
+})();
 
-  card.addEventListener('mouseleave', () => {
-    clearInterval(rotateInterval);
-    screens.forEach(s => s.style.opacity = '1');
-    currentScreen = 0;
-  });
-});
 
-// Tech tag ripple click effect
-document.querySelectorAll('.tag').forEach(tag => {
-  tag.addEventListener('click', function (event) {
-    navigator.clipboard.writeText(this.textContent.trim()).catch(() => {});
-
-    const ripple = document.createElement('span');
-    ripple.className  = 'tag-ripple';
-    ripple.style.left = `${event.offsetX}px`;
-    ripple.style.top  = `${event.offsetY}px`;
-    this.appendChild(ripple);
-    setTimeout(() => ripple.remove(), 600);
-
-    this.style.transform = 'scale(0.95)';
-    setTimeout(() => { this.style.transform = ''; }, 150);
-  });
-});
-
-// Read More toggle untuk hero-desc di mobile
+// ===== READ MORE TOGGLE =====
 (function () {
   const desc = document.querySelector('.hero-desc');
   if (!desc) return;
@@ -329,3 +393,18 @@ document.querySelectorAll('.tag').forEach(tag => {
 
   desc.parentNode.insertBefore(btn, desc.nextSibling);
 })();
+
+
+// ===== DOWNLOAD PDF =====
+function downloadPDF() {
+  window.scrollTo(0, 0);
+  setTimeout(() => {
+    const el = document.getElementById('portofolio');
+    html2pdf().set({
+      margin: 10,
+      filename: 'Jose_Lumbanraja_Portfolio.pdf',
+      html2canvas: { scale: 2 },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    }).from(el).save();
+  }, 500);
+}

@@ -6,10 +6,11 @@
     <title>Portfolio | Jose Lumbanraja - DevOps & IoT Engineer</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="img/favicon.png">
   </head>
   <body>
+    <div id="portofolio">
     <!-- ===== LOADING SCREEN ===== -->
     <div class="loader">
       <div class="loader-content">
@@ -186,15 +187,12 @@
         <div class="career-content active" id="experience">
           <div class="experience-list">
             <div class="experience-item">
-              <h3><i class="fas fa-code"></i> Codveda Technology</h3>
-              <span>Web Development Intern • Nov 2024 - Dec 2024</span>
+              <h3><i class="fas fa-code"></i> Telkom Indonesia </h3>
+              <span>System Administrator Intern • Feb 2026 - Apr 2026</span>
               <p>
-                Developed responsive web applications using modern HTML5, CSS3, and JavaScript. 
-                Collaborated with cross-functional teams to deliver pixel-perfect UI/UX solutions.
+                  Focused on automation and system administration using Ansible to manage Linux servers, including configuration, provisioning, and task automation. Handled application deployment using Docker and CI/CD pipelines with GitHub Actions, 
+                  and configured web servers such as NGINX using an Infrastructure as Code approach to ensure consistent and reliable environments.
               </p>
-              <a href="img/certification/Jose Rafael Lumban Raja.pdf" target="_blank" class="btn-view-certi">
-                <i class="fas fa-external-link-alt"></i> View Certification
-              </a>
             </div>
           
             <div class="experience-item">
@@ -236,121 +234,67 @@
       </div>
     </section>
 
-<!-- ===== PROJECTS SECTION dengan MOBILE FRAME ===== -->
+<!-- ===== PROJECTS SECTION ===== -->
 <section id="projects" class="projects">
   <div class="container">
-    <h2 class="section-title">Featured Projects</h2>  
-    <div class="project-grid">
-      <!-- Project 1: IoT Web Dashboard -->
-      <div class="project-card" data-gallery="fermentation">
-        <div class="project-media">
-          <img src="img/IoT-Project/IoT-Fermentation.jpg" alt="IoT Dashboard" class="project-img" />
-          <div class="project-overlay">
-            <div class="overlay-content">
-              <i class="fas fa-images"></i>
-            </div>
-          </div>
-        </div>
-        <div class="project-content">
-          <div class="project-tags">
-            <span class="tag primary">IoT</span>
-            <span class="tag primary">Node-Red</span>
-            <span class="tag">ESP32</span>
-            <span class="tag">Data Management</span>
-            <span class="tag secondary" data-tech="Laravel">C++</span>
-            <span class="tag">MQTT</span>
-          </div>
-          <h3>Coffee Fermentation Monitoring System</h3>
-          <p>In the second year of development, the project successfully established a proof-of-concept for remote fermentation monitoring. While this version focused primarily on data observation rather than active regulation, 
-            it introduced a critical real-time logging system that automated data entry into cloud-based spreadsheets. By capturing high-resolution data over full fermentation cycles, this phase provided the necessary insights to transition from passive monitoring to the autonomous control systems currently being developed in the third year</p>
-          <div class="project-links">
-            <a href="https://github.com/joselumbanraja/fermentation-controller" class="btn-github" target="_blank">
-              <i class="fab fa-github"></i> Code
-            </a>
-          </div>
-        </div>
-      </div>
 
-      <!-- Project 2: E-commerce Web -->
-      <div class="project-card" data-gallery="ecommerce">
-        <div class="project-media">
-          <img src="img/laravel-web/User1.png" alt="E-commerce" class="project-img" />
-          <div class="project-overlay">
-            <div class="overlay-content">
-              <h4>7 Screenshots</h4>
-              <i class="fas fa-images"></i>
-            </div>
-          </div>
-        </div>
-        <div class="project-content">
-            <!-- Contoh untuk E-commerce -->
-            <div class="project-tags">
-              <span class="tag secondary" data-tech="Laravel">Laravel</span>
-              <span class="tag" data-tech="PHP">PHP</span>
-              <span class="tag primary" data-tech="Boostrap">Boostrap</span>
-              <span class="tag" data-tech="MySQL">MySQL</span>
-              <span class="tag" data-tech="MySQL">CSS</span>
-            </div>
-          <h3>Ijabu Coffee Store</h3>
-          <p>Complete e-commerce platform with admin panel, cart, payments & authentication system.</p>
-          <div class="project-links">
-            <a href="https://github.com/joselumbanraja/Laravel-e-commerce" class="btn-github" target="_blank">
-              <i class="fab fa-github"></i> Code
-            </a>
-            <a href="#" class="btn-preview" data-gallery="ecommerce">
-              <i class="fas fa-images"></i> Preview
-            </a>
-          </div>
-        </div>
-      </div>
+    <div class="ps-header">
+      <div class="ps-eyebrow">Portfolio</div>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="ps-sub">A selection of things I've built</p>
+    </div>
 
-      <!-- Project 3: MOBILE APP dengan ANDROID FRAME -->
-      <div class="project-card mobile-preview" data-gallery="flutter">
-        <div class="project-media">
-          <div class="android-phone">
-            <div class="phone-bezel">
-              <div class="phone-top">
-                <div class="status-notch"></div>
-                <div class="status-bar">
-                  <span class="time">14:23</span>
-                  <div class="status-icons">
-                    <i class="fas fa-signal-4"></i>
-                    <i class="fas fa-wifi"></i>
-                    <i class="fas fa-battery-three-quarters"></i>
-                  </div>
-                </div>
+    <!-- Filter Tabs -->
+    <div class="ps-filters">
+      <button class="ps-filter active" data-filter="all">All</button>
+      <button class="ps-filter" data-filter="iot">IoT</button>
+      <button class="ps-filter" data-filter="web">Web</button>
+      <button class="ps-filter" data-filter="mobile">Mobile</button>
+      <button class="ps-filter" data-filter="devops">DevOps &amp; Data</button>
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+
+      <!-- FEATURED: Mobile App -->
+      <div class="project-card ps-featured" data-cat="iot mobile" data-gallery="flutter">
+        <div class="project-media ps-featured-media">
+          <div class="ps-phone-wrap">
+            <div class="ps-phone">
+              <div class="ps-phone-bar"><div class="ps-phone-notch"></div></div>
+              <div class="ps-phone-screen" id="mobileProjectScreen1">
+                <img src="img/app-control&monitoring/Thumnail.jpeg" alt="App Home" class="screen-img ps-phone-img" />
               </div>
-              <div class="phone-screen" id="mobileProjectScreen1">
-                <img src="img/app-control&monitoring/Thumnail.jpeg" alt="App Home" class="screen-img" />
-              </div>
-              <div class="phone-bottom">
-                <div class="nav-bar">
-                  <i class="fas fa-home"></i>
-                  <i class="fas fa-search"></i>
-                  <i class="fas fa-th"></i>
-                </div>
+              <div class="ps-phone-nav">
+                <span class="ps-nav-dot"></span>
+                <span class="ps-nav-dot ps-nav-home"></span>
+                <span class="ps-nav-dot"></span>
               </div>
             </div>
-            <div class="phone-glow"></div>
           </div>
           <div class="project-overlay">
             <div class="overlay-content">
-              <h4>7 App Screens</h4>
               <i class="fas fa-mobile-alt"></i>
+              <span>7 App Screens</span>
             </div>
           </div>
+          <!-- Category badges -->
+          <div class="ps-badges">
+            <span class="ps-badge ps-badge--featured">Featured</span>
+            <span class="ps-badge ps-badge--iot">IoT</span>
+            <span class="ps-badge ps-badge--mob">Flutter</span>
+          </div>
         </div>
-        <div class="project-content">
+        <div class="project-content ps-featured-content">
           <div class="project-tags">
             <span class="tag accent">Flutter</span>
-            <span class="tag accent">Mobile Apps</span>
-            <span class="tag">PHP</span>
-            <span class="tag">MySQL</span>
-            <span class="tag primary">Protocol Ip Addrees</span>
+            <span class="tag accent">Mobile</span>
+            <span class="tag">ESP32</span>
+            <span class="tag">MQTT</span>
+            <span class="tag">InfluxDB</span>
+            <span class="tag">Grafana</span>
           </div>
-          <h3>Mobile Apps Monitoring and Control Fermentation Coffee</h3>
-          <p>Built a Flutter mobile app for real-time monitoring and control of an IoT-based coffee fermentation system, featuring user 
-            authentication, live sensor data, flavor profile CRUD, and MQTT-based device control. Integrated ESP32, Node-RED, InfluxDB, and Grafana for data processing and visualization.</p>
+          <h3>Mobile Monitoring &amp; Control — Coffee Fermentation</h3>
+          <p>Flutter app for real-time IoT monitoring and control of a coffee fermentation system. Features user authentication, live sensor data, flavor profile CRUD, and MQTT-based device control. Integrated with ESP32, Node-RED, InfluxDB, and Grafana for data processing and visualization.</p>
           <div class="project-links">
             <a href="https://github.com/joselumbanraja/Coffee-Fermentation-Monitoring-Control-App" class="btn-github" target="_blank">
               <i class="fab fa-github"></i> Code
@@ -362,100 +306,179 @@
         </div>
       </div>
 
-      <!-- Project: Inventory Management System -->
-      <div class="project-card" data-gallery="inventory">
+      <!-- Project: IoT Fermentation Dashboard -->
+      <div class="project-card" data-cat="iot" data-gallery="fermentation">
         <div class="project-media">
-          <img src="img/InventoryApps/inventory-dashboard.png" alt="Inventory Management System" class="project-img" />
+          <img src="img/IoT-Project/IoT-Fermentation.jpg" alt="IoT Dashboard" class="project-img" />
           <div class="project-overlay">
             <div class="overlay-content">
-              <h4>Screenshots</h4>
+              <i class="fas fa-images"></i>
+              <span>5 Screenshots</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-tags">
+            <span class="tag primary">IoT</span>
+            <span class="tag primary">Node-RED</span>
+            <span class="tag">ESP32</span>
+            <span class="tag">MQTT</span>
+            <span class="tag secondary">C++</span>
+          </div>
+          <h3>Coffee Fermentation Monitoring System</h3>
+          <p>Proof-of-concept for remote fermentation monitoring with real-time logging and automated cloud-based spreadsheet data entry. Captured high-resolution data over full fermentation cycles to enable future autonomous control systems.</p>
+          <div class="project-links">
+            <a href="https://github.com/joselumbanraja/fermentation-controller" class="btn-github" target="_blank">
+              <i class="fab fa-github"></i> Code
+            </a>
+            <a href="#" class="btn-preview" data-gallery="fermentation">
+              <i class="fas fa-images"></i> Preview
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project: E-commerce -->
+      <div class="project-card" data-cat="web" data-gallery="ecommerce">
+        <div class="project-media">
+          <img src="img/laravel-web/User1.png" alt="E-commerce" class="project-img" />
+          <div class="project-overlay">
+            <div class="overlay-content">
+              <i class="fas fa-images"></i>
+              <span>7 Screenshots</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-tags">
+            <span class="tag secondary">Laravel</span>
+            <span class="tag">PHP</span>
+            <span class="tag primary">Bootstrap</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">CSS</span>
+          </div>
+          <h3>Ijabu Coffee Store</h3>
+          <p>Complete e-commerce platform with admin panel, shopping cart, payment integration, and full authentication system.</p>
+          <div class="project-links">
+            <a href="https://github.com/joselumbanraja/Laravel-e-commerce" class="btn-github" target="_blank">
+              <i class="fab fa-github"></i> Code
+            </a>
+            <a href="#" class="btn-preview" data-gallery="ecommerce">
+              <i class="fas fa-images"></i> Preview
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project: Inventory Management -->
+      <div class="project-card" data-cat="web devops" data-gallery="inventory">
+        <div class="project-media">
+          <img src="img/InventoryApps/inventory-dashboard.png" alt="Inventory Management" class="project-img" />
+          <div class="project-overlay">
+            <div class="overlay-content">
               <i class="fas fa-images"></i>
             </div>
           </div>
         </div>
         <div class="project-content">
           <div class="project-tags">
-            <span class="tag primary" data-tech="React">React.js</span>
-            <span class="tag secondary" data-tech="Node.js">Node.js</span>
-            <span class="tag primary" data-tech="DevOps">DevOps</span>
-            <span class="tag" data-tech="MongoDB">MongoDB</span>
+            <span class="tag primary">React.js</span>
+            <span class="tag secondary">Node.js</span>
+            <span class="tag primary">DevOps</span>
+            <span class="tag">MongoDB</span>
           </div>
           <h3>Inventory Management System</h3>
-          <p>Full-stack inventory app with role-based authentication, real-time stock tracking, image upload via Cloudinary, and a complete CI/CD pipeline using Docker & GitHub Actions.</p>
+          <p>Full-stack inventory app with role-based authentication, real-time stock tracking, image upload via Cloudinary, and a complete CI/CD pipeline using Docker &amp; GitHub Actions.</p>
           <div class="project-links">
             <a href="https://github.com/joselumbanraja/inventory-app-management" class="btn-github" target="_blank">
-              <i class="fab fa-github"></i> View Code & Demo
+              <i class="fab fa-github"></i> View Code &amp; Demo
             </a>
           </div>
         </div>
       </div>
 
       <!-- Project: Dockerised Web App -->
-      <div class="project-card" data-gallery="dockerised">
+      <div class="project-card" data-cat="devops" data-gallery="dockerised">
         <div class="project-media">
           <img src="img/Dockerized/View.png" alt="Dockerised Web App" class="project-img" />
           <div class="project-overlay">
             <div class="overlay-content">
-              <h4>Screenshots</h4>
+              <i class="fas fa-images"></i>
+              <span>4 Screenshots</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-tags">
+            <span class="tag primary">Docker</span>
+            <span class="tag secondary">Node.js</span>
+            <span class="tag">Docker Compose</span>
+            <span class="tag">Nginx</span>
+            <span class="tag primary">DevOps</span>
+          </div>
+          <h3>Dockerised Web App</h3>
+          <p>Static web app containerised with Docker, served via Nginx. Custom Dockerfile, Docker Compose services, deployed to Vercel — demonstrating a full local-to-production containerisation workflow.</p>
+          <div class="project-links">
+            <a href="https://github.com/joselumbanraja/Dockerised-Static-WebApplication" class="btn-github" target="_blank">
+              <i class="fab fa-github"></i> View Code &amp; Demo
+            </a>
+            <a href="#" class="btn-preview" data-gallery="dockerised">
+              <i class="fas fa-images"></i> Preview
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project: ETL Pipeline -->
+      <div class="project-card" data-cat="devops" data-gallery="etl">
+        <div class="project-media">
+          <img src="img/etl/back.jpeg" alt="ETL Pipeline" class="project-img" />
+          <div class="project-overlay">
+            <div class="overlay-content">
               <i class="fas fa-images"></i>
             </div>
           </div>
         </div>
         <div class="project-content">
           <div class="project-tags">
-            <span class="tag primary" data-tech="Docker">Docker</span>
-            <span class="tag secondary" data-tech="Node.js">Node.js</span>
-            <span class="tag" data-tech="Docker Compose">Docker Compose</span>
-            <span class="tag" data-tech="Nginx">Nginx</span>
-            <span class="tag primary" data-tech="DevOps">DevOps</span>
+            <span class="tag primary">Python</span>
+            <span class="tag secondary">PostgreSQL</span>
+            <span class="tag primary">Docker</span>
+            <span class="tag">API</span>
+            <span class="tag">Pandas</span>
           </div>
-          <h3>Dockerised Web App</h3>
-          <p>Static web app containerised with Docker and served via Nginx. Built a custom Dockerfile, defined services with Docker Compose, and deployed to Vercel — demonstrating a complete local-to-production containerisation workflow.</p>
+          <h3>ETL Pipeline</h3>
+          <p>End-to-end ETL pipeline using Python and PostgreSQL. Extracts cryptocurrency market data from the CoinGecko API, transforms with Pandas, and loads it into a PostgreSQL database.</p>
           <div class="project-links">
-            <a href="https://github.com/joselumbanraja/Dockerised-Static-WebApplication" class="btn-github" target="_blank">
-              <i class="fab fa-github"></i> View Code & Demo
+            <a href="https://github.com/joselumbanraja/ETL-Pipeline/tree/main" class="btn-github" target="_blank">
+              <i class="fab fa-github"></i> View Code
             </a>
           </div>
         </div>
       </div>
 
-    </div>
-  </div>
+    </div><!-- /.project-grid -->
+  </div><!-- /.container -->
 </section>
 
-<!-- ===== ADVANCED GALLERY MODAL ===== -->
+
+<!-- ===== GALLERY MODAL ===== -->
 <div id="galleryModal" class="gallery-modal">
   <div class="modal-overlay" id="modalOverlay"></div>
-  
   <div class="modal-container">
-    <!-- Close Button -->
     <button class="modal-close" id="modalClose">
       <i class="fas fa-times"></i>
     </button>
-    
-    <!-- Thumbnails -->
     <div class="modal-thumbnails" id="modalThumbnails"></div>
-    
-    <!-- Main Image -->
     <div class="modal-main">
       <div class="image-container">
         <img id="galleryImage" src="" alt="Project Screenshot" />
         <div class="image-shine"></div>
       </div>
-      
-      <!-- Navigation -->
-      <button class="nav-btn prev-btn" id="prevBtn">
-        <i class="fas fa-chevron-left"></i>
-      </button>
-      <button class="nav-btn next-btn" id="nextBtn">
-        <i class="fas fa-chevron-right"></i>
-      </button>
-      
-      <!-- Counter -->
+      <button class="nav-btn prev-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+      <button class="nav-btn next-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
       <div class="image-counter" id="imageCounter">1 / 1</div>
     </div>
-    
-    <!-- Project Info -->
     <div class="modal-info">
       <h3 id="modalTitle">Project Screenshots</h3>
       <div class="modal-links">
@@ -467,28 +490,28 @@
   </div>
 </div>
 
-    <!-- ===== FIND ME AT SECTION ===== -->
-    <section id="findme" class="findme">
-      <div class="container">
-        <h2 class="section-title">Let's Connect</h2>
-        <p class="section-subtitle">Get in touch to discuss opportunities or collaborations</p>
-        
-        <div class="social-links">
-          <a href="mailto:lumbanrajajose@gmail.com" class="social-btn email">
-            <i class="fas fa-envelope"></i>
-            <span>Email Me</span>
-          </a>
-          <a href="https://www.linkedin.com/in/jose-lumbanraja-4bb850291/" target="_blank" class="social-btn linkedin">
-            <i class="fab fa-linkedin"></i>
-            <span>LinkedIn</span>
-          </a>
-          <a href="https://github.com/joselumbanraja" target="_blank" class="social-btn github">
-            <i class="fab fa-github"></i>
-            <span>GitHub</span>
-          </a>
-        </div>
-      </div>
-    </section>
+
+<!-- ===== FIND ME / CONTACT SECTION ===== -->
+<section id="findme" class="findme">
+  <div class="container">
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="section-subtitle">Get in touch to discuss opportunities or collaborations</p>
+    <div class="social-links">
+      <a href="mailto:lumbanrajajose@gmail.com" class="social-btn email">
+        <i class="fas fa-envelope"></i>
+        <span>Email Me</span>
+      </a>
+      <a href="https://www.linkedin.com/in/jose-lumbanraja-4bb850291/" target="_blank" class="social-btn linkedin">
+        <i class="fab fa-linkedin"></i>
+        <span>LinkedIn</span>
+      </a>
+      <a href="https://github.com/joselumbanraja" target="_blank" class="social-btn github">
+        <i class="fab fa-github"></i>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</section>
 
     <!-- ===== FOOTER ===== -->
     <footer class="footer">
@@ -499,5 +522,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   </body>
+  </div>
 </html>
